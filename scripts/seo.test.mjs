@@ -90,9 +90,56 @@ test('unique titles/descriptions and an exact indexable sitemap', () => {
   assert.equal(sitemap('image\\:loc').length > 0, true);
 });
 
+test('identity is consistent, visible and separate from the company on every built page', () => {
+  const personId = `${origin}/about#korede-abdulsalam`;
+  const linkedIn = 'https://www.linkedin.com/in/abdulsalamkorede';
+  let organization;
+  for (const route of routes) {
+    const $ = documents.get(route.path);
+    const blocks = $('script[type="application/ld+json"]');
+    assert.equal(blocks.length, 1, `${route.path}: one JSON-LD block`);
+    const graph = JSON.parse(blocks.text())['@graph'];
+    const ids = graph.map(entity => entity['@id']);
+    assert.equal(new Set(ids).size, ids.length, `${route.path}: unique entity IDs`);
+    const organizations = graph.filter(entity => entity['@type'] === 'Organization');
+    const people = graph.filter(entity => entity['@type'] === 'Person');
+    assert.equal(organizations.length, route.status === 404 ? 0 : 1);
+    assert.equal(people.length, route.path === '/about' ? 1 : 0);
+    // These names were absent before the audit; no unrelated historical profiles exist.
+    assert.doesNotMatch($.html(), /Odejebi|Abiola Samuel|Abdulsalam Olukorede/i);
+    if (route.status === 404) continue;
+    organization ??= organizations[0];
+    assert.deepEqual(organizations[0], organization, 'same company declaration across routes');
+    assert.equal(organization.name, 'Ctrotech.com');
+    assert.equal(organization.url, origin);
+    assert.deepEqual(organization.founder, { '@id': personId });
+    assert.ok(!organization.sameAs?.includes(linkedIn), 'personal LinkedIn is not a company profile');
+    assert.ok($('a[href="/about"]').length > 0);
+    assert.ok($('a[href="/about#korede-abdulsalam"]').length > 0);
+    if (route.path === '/about') {
+      const person = people[0];
+      assert.equal(person['@id'], personId);
+      assert.equal(person.url, personId);
+      assert.equal(person.name, 'Korede Abdulsalam');
+      assert.equal(person.jobTitle, 'Founder and Software Engineer');
+      assert.deepEqual(person.sameAs, [linkedIn]);
+      const profile = $('#korede-abdulsalam');
+      for (const value of [person.name, person.jobTitle, person.description]) assert.ok(profile.text().includes(value));
+      assert.equal(profile.find('a[rel="me"]').attr('href'), linkedIn);
+      for (const el of [...profile.toArray(), ...profile.parents().toArray()]) {
+        assert.ok(!$(el).is('[hidden], [aria-hidden="true"]'));
+        assert.ok(!/(?:^|;)(?:opacity:0|display:none|visibility:hidden)(?:;|$)/.test($(el).attr('style') ?? ''));
+      }
+      for (const field of ['worksFor', 'alumniOf', 'award', 'hasCredential', 'alternateName']) assert.ok(!(field in person));
+      assert.ok($('meta[name="description"]').attr('content').includes(person.name));
+    }
+  }
+});
+
 test('all internal links, fragments and image sitemap URLs resolve', async () => {
   const inbound = new Set(['/']);
   for (const [path, $] of documents) {
+    assert.doesNotMatch($.html(), /Bestseller|Anchor News|Brij|placeholder case study/i, 'client previews must not be promoted in page HTML or schema');
     for (const link of $('a[href]').toArray()) {
       const href = $(link).attr('href');
       if (/^(mailto:|tel:|https?:\/\/)/.test(href) && !href.startsWith(origin)) continue;
@@ -121,6 +168,46 @@ test('URL normalization has no redirect on canonical URLs and preserves queries/
   assert.equal(canonicalRedirect(`${origin}/api/contact`), null);
 });
 
+test('branded search metadata, crawlable icons and factual business schema', async () => {
+  const home = documents.get('/');
+  assert.equal(home('title').text(), 'Ctrotech | Software Development, AI & Cybersecurity');
+  for (const [path, $] of documents) {
+    assert.equal($('meta[property="og:title"]').attr('content'), $('title').text());
+    assert.equal($('meta[name="twitter:title"]').attr('content'), $('title').text());
+    assert.equal($('meta[property="og:description"]').attr('content'), $('meta[name="description"]').attr('content'));
+    assert.equal($('meta[name="twitter:description"]').attr('content'), $('meta[name="description"]').attr('content'));
+    assert.equal($('link[rel="icon"][type="image/svg+xml"]').attr('sizes'), 'any');
+    for (const [selector, file, size] of [
+      ['link[rel="icon"][type="image/png"]', '/favicon-96.png', 96],
+      ['link[rel="apple-touch-icon"]', '/apple-touch-icon.png', 180]
+    ]) {
+      assert.equal($(selector).attr('href'), file);
+      assert.equal($(selector).attr('sizes'), `${size}x${size}`);
+      const info = await sharp(`dist${file}`).metadata();
+      assert.equal(info.width, size);
+      assert.equal(info.height, size);
+    }
+    const graph = JSON.parse($('#page-schema').text())['@graph'];
+    if (path === '/404') continue;
+    const organization = graph.find(entity => entity['@type'] === 'Organization');
+    const website = graph.find(entity => entity['@type'] === 'WebSite');
+    assert.equal(website.name, organization.name);
+    assert.equal(website.alternateName, 'Ctrotech');
+    assert.equal(organization.alternateName, website.alternateName);
+    assert.equal($('meta[property="og:site_name"]').attr('content'), website.name);
+    assert.equal(organization.logo.url, `${origin}/images/ctrotech-logo.png`);
+    assert.ok($('footer').text().includes(organization.email));
+    assert.ok(!graph.some(entity => entity['@type'] === 'LocalBusiness'));
+    for (const field of ['aggregateRating', 'review', 'address', 'telephone', 'openingHours', 'openingHoursSpecification', 'sameAs']) {
+      assert.ok(!(field in organization), `unverified company property: ${field}`);
+    }
+  }
+  const logo = await sharp('dist/images/ctrotech-logo.png').metadata();
+  assert.doesNotMatch(sitemap.xml(), /bestseller|anchor-news|brij/i, 'client images must not be promoted in the sitemap');
+  assert.equal(logo.width, 512);
+  assert.equal(logo.height, 512);
+});
+
 test('production artifacts serve real page, asset and 404 statuses', async t => {
   const server = createPreviewServer();
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
@@ -128,7 +215,7 @@ test('production artifacts serve real page, asset and 404 statuses', async t => 
   const base = `http://127.0.0.1:${server.address().port}`;
   for (const route of routes) assert.equal((await fetch(`${base}${route.path}`)).status, route.status, route.path);
   for (const path of ['/not-a-real-page', '/services/missing', '/legal/missing', '/images/missing.webp', '/api/missing']) assert.equal((await fetch(base + path)).status, 404, path);
-  for (const path of ['/robots.txt', '/sitemap.xml', '/images/ctrotech-logo.png']) assert.equal((await fetch(base + path)).status, 200, path);
+  for (const path of ['/robots.txt', '/sitemap.xml', '/images/ctrotech-logo.png', '/favicon.svg', '/favicon-96.png', '/apple-touch-icon.png']) assert.equal((await fetch(base + path)).status, 200, path);
   for (const [, $] of documents) for (const img of $('img').toArray()) assert.equal((await fetch(base + $(img).attr('src'))).status, 200);
   assert.equal((await fetch(`${base}/ABOUT/`, { redirect: 'manual' })).status, 308);
 });

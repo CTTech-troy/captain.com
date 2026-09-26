@@ -2,34 +2,34 @@
   {
     "path": "/",
     "file": "index.html",
-    "title": "Software Development, AI & Cybersecurity | Ctrotech.com",
+    "title": "Ctrotech | Software Development, AI & Cybersecurity",
     "indexable": true,
     "status": 200,
-    "bytes": 263851
+    "bytes": 251751
   },
   {
     "path": "/about",
     "file": "about.html",
-    "title": "About Our Software Engineering Company | Ctrotech.com",
+    "title": "About Us & Our Founder | Ctrotech.com",
     "indexable": true,
     "status": 200,
-    "bytes": 45743
+    "bytes": 46362
   },
   {
     "path": "/contact",
     "file": "contact.html",
-    "title": "Contact Us & Discuss Your Software Project | Ctrotech.com",
+    "title": "Contact Us | Ctrotech.com",
     "indexable": true,
     "status": 200,
-    "bytes": 48027
+    "bytes": 48341
   },
   {
     "path": "/services",
     "file": "services.html",
-    "title": "Software, AI, Security & Cloud Services | Ctrotech.com",
+    "title": "Software Development, AI & Cybersecurity Services | Ctrotech.com",
     "indexable": true,
     "status": 200,
-    "bytes": 45702
+    "bytes": 46196
   },
   {
     "path": "/insights",
@@ -37,7 +37,7 @@
     "title": "Engineering Insights | Ctrotech.com",
     "indexable": false,
     "status": 200,
-    "bytes": 21443
+    "bytes": 21897
   },
   {
     "path": "/services/software-development",
@@ -45,7 +45,7 @@
     "title": "Custom Software Development Company | Ctrotech.com",
     "indexable": true,
     "status": 200,
-    "bytes": 51442
+    "bytes": 50368
   },
   {
     "path": "/services/web-development",
@@ -53,7 +53,7 @@
     "title": "Website Design & Web Application Development | Ctrotech.com",
     "indexable": true,
     "status": 200,
-    "bytes": 56010
+    "bytes": 50000
   },
   {
     "path": "/services/mobile-development",
@@ -61,7 +61,7 @@
     "title": "iOS & Android App Development Company | Ctrotech.com",
     "indexable": true,
     "status": 200,
-    "bytes": 51168
+    "bytes": 50094
   },
   {
     "path": "/services/desktop-development",
@@ -69,7 +69,7 @@
     "title": "Desktop Application Development — Windows, macOS, Linux | Ctrotech.com",
     "indexable": true,
     "status": 200,
-    "bytes": 50866
+    "bytes": 49792
   },
   {
     "path": "/services/embedded-systems",
@@ -77,7 +77,7 @@
     "title": "Embedded Systems, Firmware & IoT Development | Ctrotech.com",
     "indexable": true,
     "status": 200,
-    "bytes": 51169
+    "bytes": 50095
   },
   {
     "path": "/services/api-development",
@@ -85,7 +85,7 @@
     "title": "API Development & Integration Services | Ctrotech.com",
     "indexable": true,
     "status": 200,
-    "bytes": 51179
+    "bytes": 50105
   },
   {
     "path": "/services/ai-automation",
@@ -93,7 +93,7 @@
     "title": "AI Automation, AI Agents & Workflow Automation | Ctrotech.com",
     "indexable": true,
     "status": 200,
-    "bytes": 53617
+    "bytes": 47769
   },
   {
     "path": "/services/cybersecurity",
@@ -101,7 +101,7 @@
     "title": "Cybersecurity as a Service & Penetration Testing | Ctrotech.com",
     "indexable": true,
     "status": 200,
-    "bytes": 51000
+    "bytes": 49926
   },
   {
     "path": "/services/cloud-infrastructure",
@@ -109,7 +109,7 @@
     "title": "Cloud Infrastructure, DevOps & CI/CD Services | Ctrotech.com",
     "indexable": true,
     "status": 200,
-    "bytes": 48998
+    "bytes": 47924
   },
   {
     "path": "/services/business-operating-systems",
@@ -117,7 +117,7 @@
     "title": "Custom Business Operating Systems & Enterprise Software | Ctrotech.com",
     "indexable": true,
     "status": 200,
-    "bytes": 55619
+    "bytes": 49609
   },
   {
     "path": "/services/software-modernization",
@@ -125,7 +125,7 @@
     "title": "Legacy Software Modernization & Cloud Migration | Ctrotech.com",
     "indexable": true,
     "status": 200,
-    "bytes": 49388
+    "bytes": 48314
   },
   {
     "path": "/services/seo",
@@ -133,7 +133,7 @@
     "title": "Technical SEO & Website Performance Optimization | Ctrotech.com",
     "indexable": true,
     "status": 200,
-    "bytes": 53299
+    "bytes": 47289
   },
   {
     "path": "/services/digital-creative",
@@ -141,7 +141,7 @@
     "title": "Digital Branding, Video Editing & Motion Graphics | Ctrotech.com",
     "indexable": true,
     "status": 200,
-    "bytes": 53206
+    "bytes": 47196
   },
   {
     "path": "/legal/privacy",
@@ -149,7 +149,7 @@
     "title": "Privacy Policy | Ctrotech.com",
     "indexable": false,
     "status": 200,
-    "bytes": 17626
+    "bytes": 18080
   },
   {
     "path": "/legal/terms",
@@ -157,7 +157,7 @@
     "title": "Terms of Use | Ctrotech.com",
     "indexable": false,
     "status": 200,
-    "bytes": 17481
+    "bytes": 17935
   },
   {
     "path": "/legal/security",
@@ -165,7 +165,7 @@
     "title": "Security | Ctrotech.com",
     "indexable": false,
     "status": 200,
-    "bytes": 17677
+    "bytes": 18131
   },
   {
     "path": "/404",
@@ -173,6 +173,6 @@
     "title": "Page Not Found | Ctrotech.com",
     "indexable": false,
     "status": 404,
-    "bytes": 17668
+    "bytes": 18006
   }
 ]

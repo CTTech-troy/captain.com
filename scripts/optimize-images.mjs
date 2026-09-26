@@ -37,6 +37,10 @@ for (const [key, file, slug, alt] of definitions) {
 }
 const logo = await sharp(await readFile('public/favicon.svg')).resize(512,512).png().toBuffer();
 await writeFile('public/images/ctrotech-logo.png', logo);
+// Derive platform icons from the existing brand symbol, keeping a stable URL.
+for (const [file, size] of [['favicon-96.png', 96], ['apple-touch-icon.png', 180]]) {
+  await sharp(logo).resize(size, size).flatten({ background: '#ffffff' }).png().toFile(`public/${file}`);
+}
 await writeFile('src/generated/images.json', JSON.stringify(assets, null, 2) + '\n');
 await mkdir('reports', { recursive: true });
 await writeFile('reports/image-optimization.json', JSON.stringify(report, null, 2) + '\n');

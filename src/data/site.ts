@@ -11,7 +11,7 @@ export const brand = {
 export const navLinks: NavLink[] = [
 { label: 'Services', to: '/services', sectionId: 'capabilities' },
 { label: 'Industries', to: '/#industries', sectionId: 'industries' },
-{ label: 'Case Studies', to: '/#case-studies', sectionId: 'case-studies' },
+{ label: 'Solutions', to: '/#case-studies', sectionId: 'case-studies' },
 { label: 'Technology', to: '/#technology', sectionId: 'technology' },
 { label: 'About', to: '/about' },
 { label: 'Insights', to: '/insights' },
@@ -25,9 +25,10 @@ export const footerColumns: FooterColumn[] = [
   title: 'Company',
   links: [
   { label: 'About', to: '/about' },
+  { label: 'Korede Abdulsalam', to: '/about#korede-abdulsalam' },
   { label: 'Capabilities', to: '/services' },
   { label: 'Industries', to: '/#industries' },
-  { label: 'Case Studies', to: '/#case-studies' },
+  { label: 'Solutions', to: '/#case-studies' },
   { label: 'Careers', to: '/about#careers' },
   { label: 'Contact', to: '/contact' }]
 
@@ -51,7 +52,7 @@ export const footerColumns: FooterColumn[] = [
   { label: 'Insights', to: '/insights' },
   { label: 'Technology', to: '/#technology' },
   { label: 'Security', to: '/services/cybersecurity' },
-  { label: 'Case Studies', to: '/#case-studies' }]
+  { label: 'Solutions', to: '/#case-studies' }]
 
 },
 {

@@ -203,7 +203,8 @@ export interface TeamMember {
   name: string;
   role: string;
   bio: string;
-  image: string;
+  image?: string;
+  linkedIn?: string;
 }
 
 export interface Testimonial {

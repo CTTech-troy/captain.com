@@ -27,3 +27,6 @@ dist-ssr
 *.sw?
 
 .npm-cache/
+.vercel/
+.vercel
+.env*

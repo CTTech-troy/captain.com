@@ -1,21 +1,32 @@
 ﻿import type { ServicePage } from '../types/content';
 import type { PageSeo, SeoImage } from '../data/seo';
-import { SITE_URL, SITE_NAME, CONTACT_EMAIL, DEFAULT_DESCRIPTION, absoluteUrl } from './siteIdentity';
+import { founder } from '../data/team';
+import { SITE_URL, SITE_NAME, BRAND_NAME, CONTACT_EMAIL, DEFAULT_DESCRIPTION, absoluteUrl } from './siteIdentity';
 export { SITE_URL, SITE_NAME, DEFAULT_DESCRIPTION, absoluteUrl } from './siteIdentity';
 export type JsonLd = Record<string, unknown>;
 const assetUrl = (src: string) => new URL(src, SITE_URL).href;
 const escape = (value: string) => value.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 export const ROBOTS_TXT = `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${SITE_URL}/sitemap.xml\n`;
 export const robotsFor = (page: PageSeo) => `${page.indexable ? 'index' : 'noindex'}, follow, max-image-preview:large`;
+const founderUrl = `${absoluteUrl('/about')}#${founder.id}`;
+
+export function personJsonLd(): JsonLd {
+  return { '@type': 'Person', '@id': founderUrl, url: founderUrl,
+    name: founder.name, jobTitle: founder.role, description: founder.bio,
+    sameAs: [founder.linkedIn] };
+}
 
 export function organizationJsonLd(): JsonLd {
   return { '@type': 'Organization', '@id': `${SITE_URL}/#organization`, name: SITE_NAME, url: SITE_URL,
+    alternateName: BRAND_NAME,
     logo: { '@type': 'ImageObject', '@id': `${SITE_URL}/#logo`, url: `${SITE_URL}/images/ctrotech-logo.png`, contentUrl: `${SITE_URL}/images/ctrotech-logo.png`, width: 512, height: 512 },
     description: DEFAULT_DESCRIPTION, email: CONTACT_EMAIL,
+    founder: { '@id': founderUrl },
     contactPoint: { '@type': 'ContactPoint', email: CONTACT_EMAIL, contactType: 'customer support' } };
 }
 export function websiteJsonLd(): JsonLd {
   return { '@type': 'WebSite', '@id': `${SITE_URL}/#website`, name: SITE_NAME, url: SITE_URL,
+    alternateName: BRAND_NAME,
     publisher: { '@id': `${SITE_URL}/#organization` }, inLanguage: 'en' };
 }
 export function breadcrumbJsonLd(items: { name: string; path: string }[]): JsonLd {
@@ -41,6 +52,7 @@ export function pageJsonLd(page: PageSeo): JsonLd {
     ...(page.images.length ? { primaryImageOfPage: { '@id': `${assetUrl(page.images[0].src)}#image` } } : {}),
     ...(page.breadcrumbs.length ? { breadcrumb: { '@id': `${url}#breadcrumb` } } : {})
   }, ...page.images.map(imageObject)];
+  if (page.path === '/about') graph.push(personJsonLd());
   if (page.breadcrumbs.length) graph.push(breadcrumbJsonLd(page.breadcrumbs));
   if (page.serviceSlug) graph.push({ '@type': 'Service', '@id': `${url}#service`,
     name: page.breadcrumbs.at(-1)!.name, serviceType: page.breadcrumbs.at(-1)!.name,

@@ -1,7 +1,8 @@
 ﻿export const SITE_URL = 'https://ctrotech.com';
 export const SITE_NAME = 'Ctrotech.com';
+export const BRAND_NAME = 'Ctrotech';
 export const CONTACT_EMAIL = 'support@ctrotech.com';
-export const DEFAULT_DESCRIPTION = 'Custom software, web and mobile development, AI automation, cybersecurity and cloud infrastructure. Ctrotech engineers the systems your business depends on.';
+export const DEFAULT_DESCRIPTION = 'Ctrotech designs, builds and supports custom software, web and mobile applications, AI automation, cybersecurity and cloud infrastructure for businesses.';
 
 export function canonicalPath(value: string): string {
   const path = value.split(/[?#]/, 1)[0].replace(/\/{2,}/g, '/').toLowerCase();

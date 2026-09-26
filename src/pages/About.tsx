@@ -148,10 +148,14 @@ export function About() {
 
               <ul className="mt-8 grid gap-6 sm:grid-cols-2">
                   {teamMembers.map((member) =>
-                <li key={member.id}>
-                      <img src={member.image} alt={member.name} loading="lazy" width={800} height={1000} className="aspect-[4/5] w-full rounded-2xl object-cover" />
-                      <p className="mt-4 font-display text-lg font-semibold text-ink">{member.name}</p>
+                <li key={member.id} id={member.id} className="scroll-mt-28 rounded-2xl border border-line bg-soft p-6 md:p-8">
+                      {member.image && <img src={member.image} alt={member.name} loading="lazy" width={800} height={1000} className="aspect-[4/5] w-full rounded-2xl object-cover" />}
+                      <h3 className="mt-4 font-display text-lg font-semibold text-ink">{member.name}</h3>
                       <p className="text-[14px] text-muted">{member.role}</p>
+                      <p className="mt-4 text-[16px] leading-relaxed text-muted">{member.bio}</p>
+                      {member.linkedIn && <a href={member.linkedIn} rel="me" className="mt-5 inline-block text-[15px] font-medium text-forest-800 underline underline-offset-4">
+                        {member.name} on LinkedIn
+                      </a>}
                     </li>
                 )}
                 </ul>

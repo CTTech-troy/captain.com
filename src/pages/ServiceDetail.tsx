@@ -8,11 +8,10 @@ import { MaskText } from '../components/ui/MaskText';
 import { SectionHeading } from '../components/ui/SectionHeading';
 import { ServiceIcon } from '../components/ui/ServiceIcon';
 import { ButtonLink } from '../components/ui/ButtonLink';
-import { CaseStudyEntry } from '../components/shared/CaseStudyEntry';
 import { ProjectCTA } from '../components/shared/ProjectCTA';
 import { NotFound } from './NotFound';
 import { servicePages } from '../data/servicePages';
-import { caseStudiesForService, findIndustry, findServicePage, pillarLabel } from '../utils/content';
+import { findIndustry, findServicePage, pillarLabel } from '../utils/content';
 import { EASE_OUT, fadeUp, popIn, staggerContainer } from '../utils/motion';
 
 export function ServiceDetail() {
@@ -25,7 +24,6 @@ export function ServiceDetail() {
   { name: 'Services', path: '/services' },
   { name: page.title, path: `/services/${page.slug}` }];
 
-  const study = caseStudiesForService(page.slug)[0];
   const related = servicePages.filter((p) => p.pillar === page.pillar && p.slug !== page.slug).slice(0, 3);
   const relatedFallback = related.length > 0 ? related : servicePages.filter((p) => p.slug !== page.slug).slice(0, 3);
 
@@ -232,23 +230,6 @@ export function ServiceDetail() {
 
             })}
           </ul>
-        </div>
-      </section>
-
-      {/* Case study */}
-      <section className="bg-soft py-24 md:py-32" aria-labelledby="service-case-study">
-        <div className="container-page">
-          <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
-            <SectionHeading className="lg:col-span-7" id="service-case-study" size="md" label="Case studies" title="From the field." />
-            <p className="max-w-md text-[15px] leading-relaxed text-muted lg:col-span-5 lg:justify-self-end">
-              Published case studies will appear here once approved by clients. The entry below is a placeholder showing the format.
-            </p>
-          </div>
-          {study &&
-          <div className="mt-14">
-              <CaseStudyEntry study={study} index={0} />
-            </div>
-          }
         </div>
       </section>
 
