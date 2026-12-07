@@ -5,7 +5,7 @@ export function Footer() {
   return (
     <footer className="portfolio-footer">
       <div className="portfolio-shell portfolio-footer-inner">
-        <a className="portfolio-brand" href="#top"><span>AK</span><b>ABDULSALAM KOREDE</b></a>
+        <a className="portfolio-brand" href="/#top"><span>AK</span><b>ABDULSALAM KOREDE</b></a>
         <p>Software engineering · Backend systems · Application security</p>
         <div className="portfolio-footer-links">
           <a href="https://github.com/CTTech-troy" target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={17} /></a>
