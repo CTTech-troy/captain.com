@@ -1,4 +1,4 @@
-﻿import images from '../generated/images.json';
+import images from '../generated/images.json';
 import { servicePages } from './servicePages';
 import { legalDocuments } from './site';
 import { articles } from './insights';
@@ -24,8 +24,9 @@ function page(path: string, title: string, description: string, label: string, i
     images: [], social: images.hero.social, breadcrumbs: path === '/' ? [] : [home, { name: label, path }] };
 }
 export const seoPages: PageSeo[] = [
-  { ...page('/', 'Software Development, AI & Cybersecurity', DEFAULT_DESCRIPTION, 'Home'),
-    title: `${BRAND_NAME} | Software Development, AI & Cybersecurity`,
+  { ...page('/', 'Abdulsalam Korede, Software Engineer',
+    'Abdulsalam Korede is a software engineer focused on backend engineering, fintech platforms, payment infrastructure, full-stack development and application security.', 'Home'),
+    title: 'Abdulsalam Korede | Software Engineer, Backend & Application Security',
     images: [images.hero] },
   { ...page('/about', 'About Us & Our Founder',
     `Meet Ctrotech and ${founder.name}, founder and software engineer. Learn about our approach to software engineering, security, AI and technology support.`, 'About'),
