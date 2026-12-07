@@ -20,7 +20,7 @@ export interface PageSeo {
 const logo = { src: '/images/ctrotech-logo.png', width: 512, height: 512, alt: 'Ctrotech company symbol' };
 const home = { name: 'Home', path: '/' };
 function page(path: string, title: string, description: string, label: string, indexable = true): PageSeo {
-  return { path, title: \`\${title} | \${SITE_NAME}\`, description, indexable, status: 200,
+  return { path, title: `${title} | ${SITE_NAME}`, description, indexable, status: 200,
     images: [], social: images.hero.social, breadcrumbs: path === '/' ? [] : [home, { name: label, path }] };
 }
 export const seoPages: PageSeo[] = [
@@ -29,7 +29,7 @@ export const seoPages: PageSeo[] = [
     title: 'Abdulsalam Korede | Software Engineer, Backend & Application Security',
     images: [images.hero] },
   { ...page('/about', 'About Us & Our Founder',
-    \`Meet Ctrotech and \${founder.name}, founder and software engineer. Learn about our approach to software engineering, security, AI and technology support.\`, 'About'),
+    `Meet Ctrotech and ${founder.name}, founder and software engineer. Learn about our approach to software engineering, security, AI and technology support.`, 'About'),
     images: [images.about], social: images.about.social },
   page('/contact', 'Contact Us',
     'Tell Ctrotech about your software project, goals and requirements. Start a conversation about development, AI, security or cloud infrastructure.', 'Contact'),
@@ -38,12 +38,12 @@ export const seoPages: PageSeo[] = [
   page('/insights', 'Engineering Insights',
     'Upcoming writing from Ctrotech on software engineering, AI automation, cybersecurity and cloud infrastructure. Explore the topics we plan to cover.', 'Insights', articles.length > 0),
   ...servicePages.map(service => {
-    const path = \`/services/\${service.slug}\`;
+    const path = `/services/${service.slug}`;
     return { ...page(path, service.metaTitle, service.metaDescription, service.title),
       serviceSlug: service.slug, images: [], social: images.hero.social,
       breadcrumbs: [home, { name: 'Services', path: '/services' }, { name: service.title, path }] };
   }),
-  ...legalDocuments.map(doc => page(\`/legal/\${doc.slug}\`, doc.title, doc.summary, doc.title, false))
+  ...legalDocuments.map(doc => page(`/legal/${doc.slug}`, doc.title, doc.summary, doc.title, false))
 ];
 export const notFoundSeo: PageSeo = { ...page('/404', 'Page Not Found',
   'This page could not be found. Return to Ctrotech or explore our software, AI, cybersecurity and cloud services.', 'Page not found', false), status: 404, social: logo };
